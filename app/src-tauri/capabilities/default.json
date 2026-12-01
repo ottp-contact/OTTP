@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Aucune permission système : l'application ne fait que lire les fichiers embarqués.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

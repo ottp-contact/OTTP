@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+etl-python/cache/
+etl-python/output/
+.DS_Store
+.claude/

@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: 248 247 244;
+  --panel: 255 255 255;
+  --ink: 22 27 34;
+  --muted: 88 96 105;
+  --line: 222 222 216;
+  --fact: 29 78 216;     /* Vue A — faits */
+  --sim: 180 83 9;       /* Vue B — simulation */
+  --warn: 161 98 7;
+  --ok: 21 128 61;
+  color-scheme: light;
+}
+.dark {
+  --paper: 14 17 22;
+  --panel: 22 27 34;
+  --ink: 236 238 241;
+  --muted: 160 168 178;
+  --line: 48 54 61;
+  --fact: 125 166 255;
+  --sim: 251 176 89;
+  --warn: 250 204 21;
+  --ok: 74 222 128;
+  color-scheme: dark;
+}
+.hc { --muted: 40 44 50; --line: 90 90 90; }
+.dark.hc { --muted: 220 224 230; --line: 160 160 160; --ink: 255 255 255; }
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-paper text-ink font-sans antialiased; }
+a { @apply underline-offset-2; }
+:focus-visible { outline: 3px solid rgb(var(--fact)); outline-offset: 2px; }
+
+@layer components {
+  .card { @apply bg-panel border border-line rounded-xl; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-xs font-medium; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-sm font-medium hover:bg-paper active:scale-[.98] transition; }
+  .btn-primary { @apply btn bg-fact text-white border-transparent hover:opacity-90 hover:bg-fact; }
+  .label { @apply text-xs uppercase tracking-wide text-muted font-semibold; }
+  .input { @apply w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm placeholder:text-muted; }
+  .tab { @apply whitespace-nowrap px-3 py-2 text-sm font-medium border-b-2 border-transparent text-muted hover:text-ink; }
+  .tab-active { @apply border-fact text-ink; }
+}
+
+/* Impression / PDF : la fiche tient sur UNE page A4 (résumé imprimable ; détails interactifs masqués). */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  :root, .dark, .hc, .dark.hc {
+    --paper: 255 255 255; --panel: 255 255 255; --ink: 17 24 39; --muted: 75 85 99; --line: 209 213 219;
+    --fact: 29 78 216; --sim: 180 83 9; --warn: 161 98 7; --ok: 21 128 61;
+    color-scheme: light;
+  }
+  html, body { background: #fff !important; font-size: 9pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print, footer, [role="dialog"] { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  /* garde-fou : contenu borné à la hauteur utile d'une page A4 (297 − 2 × 10 mm) */
+  main > article { max-height: 275mm; overflow: hidden; }
+  .card { border-radius: 6px; box-shadow: none; }
+  .card, section, table, tr { break-inside: avoid; page-break-inside: avoid; }
+  h1 { font-size: 16pt !important; }
+  .text-2xl { font-size: 13pt !important; line-height: 1.2; }
+  .text-lg { font-size: 10pt !important; }
+  .sticky { position: static !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

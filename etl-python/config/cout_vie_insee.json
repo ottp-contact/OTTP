@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "version": "2026.12-s2",
+    "usage": "VUE B uniquement — référentiels médians pour le simulateur pédagogique d'indemnités nettes cumulées. Valeurs mensuelles en euros courants. Ne jamais afficher en Vue A.",
+    "avertissement": "Ordres de grandeur statistiques publics, non opposables. Les valeurs 'a_verifier' doivent être recoupées avec la publication INSEE / OLAP / DGFiP citée avant publication.",
+    "sources": {
+      "INSEE_LOYERS": {
+        "titre": "INSEE — Indicateurs de loyers (Enquête Logement, IRL) et carte des loyers (ANIL / Observatoires locaux des loyers)",
+        "url": "https://www.insee.fr/fr/statistiques?debut=0&theme=81"
+      },
+      "OLAP": {
+        "titre": "Observatoire des loyers de l'agglomération parisienne — résultats annuels",
+        "url": "https://www.observatoire-des-loyers.fr/"
+      },
+      "INSEE_BDF": {
+        "titre": "INSEE — Enquête Budget de famille (dépenses de consommation des ménages)",
+        "url": "https://www.insee.fr/fr/metadonnees/source/serie/s1194"
+      },
+      "INSEE_IPC": {
+        "titre": "INSEE — Indice des prix à la consommation",
+        "url": "https://www.insee.fr/fr/statistiques/serie/001759970"
+      },
+      "INSEE_NOTAIRES": {
+        "titre": "INSEE — Indices des prix des logements anciens (Notaires-INSEE)",
+        "url": "https://www.insee.fr/fr/statistiques/serie/010567059"
+      },
+      "DGFIP_BAREME_IR": {
+        "titre": "Code général des impôts, art. 197 — barème de l'impôt sur le revenu",
+        "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577"
+      },
+      "INSEE_REVENUS": {
+        "titre": "INSEE — Revenus et niveau de vie (Filosofi, salaire médian)",
+        "url": "https://www.insee.fr/fr/statistiques?theme=30"
+      }
+    },
+    "date_verification": "2026-12-01"
+  },
+  "logement": {
+    "description": "Coût mensuel médian du logement (loyer hors charges ou mensualité de crédit) pour un logement de référence.",
+    "surface_reference_m2": {
+      "T2": 45,
+      "T3": 65,
+      "T4": 80
+    },
+    "zones": {
+      "paris": {
+        "loyer_median_eur_m2": 24.6,
+        "prix_median_achat_eur_m2": 9500,
+        "source": "OLAP",
+        "confiance": "a_verifier"
+      },
+      "petite_couronne": {
+        "loyer_median_eur_m2": 18.5,
+        "prix_median_achat_eur_m2": 5400,
+        "source": "OLAP",
+        "confiance": "a_verifier"
+      },
+      "grande_metropole_province": {
+        "loyer_median_eur_m2": 13.5,
+        "prix_median_achat_eur_m2": 3800,
+        "source": "INSEE_LOYERS",
+        "confiance": "a_verifier"
+      },
+      "province_hors_metropole": {
+        "loyer_median_eur_m2": 9.8,
+        "prix_median_achat_eur_m2": 2000,
+        "source": "INSEE_LOYERS",
+        "confiance": "a_verifier"
+      }
+    },
+    "credit_immobilier_reference": {
+      "taux_annuel_pct": 3.3,
+      "duree_annees": 20,
+      "apport_pct": 10,
+      "source": "INSEE_NOTAIRES",
+      "confiance": "a_verifier"
+    },
+    "statut_verification": "NON_RECOUPE : la publication OLAP/OLL 2025 n'a pas pu être lue sur source primaire ; valeurs de travail conservées avec confiance a_verifier. Le simulateur doit afficher cet avertissement."
+  },
+  "panier_consommation_courante": {
+    "description": "Dépenses mensuelles médianes hors logement par poste (ménage d'une personne / couple), base Budget de famille actualisée par l'IPC.",
+    "source": "INSEE_BDF",
+    "confiance": "a_verifier",
+    "postes": {
+      "alimentation": {
+        "personne_seule": 330,
+        "couple": 600
+      },
+      "transports": {
+        "personne_seule": 250,
+        "couple": 450
+      },
+      "energie_logement": {
+        "personne_seule": 110,
+        "couple": 160
+      },
+      "sante_hors_remboursement": {
+        "personne_seule": 60,
+        "couple": 110
+      },
+      "habillement": {
+        "personne_seule": 60,
+        "couple": 110
+      },
+      "communications": {
+        "personne_seule": 45,
+        "couple": 75
+      },
+      "loisirs_culture": {
+        "personne_seule": 140,
+        "couple": 240
+      },
+      "assurances_divers": {
+        "personne_seule": 120,
+        "couple": 200
+      }
+    },
+    "statut_verification": "NON_RECOUPE : enquête Budget de famille 2017 non réactualisée ici ; valeurs de travail a_verifier."
+  },
+  "references_revenus": {
+    "salaire_net_median_mensuel_prive_eqtp": {
+      "valeur": 2190,
+      "annee": 2024,
+      "source_url": "https://www.insee.fr/fr/statistiques/8657156",
+      "confiance": "officielle"
+    },
+    "smic_net_mensuel_35h": [
+      {
+        "valeur": 1443.11,
+        "date_debut": "2026-01-01",
+        "source_url": "https://travail-emploi.gouv.fr/revalorisation-annuelle-du-smic-au-1er-janvier-2026",
+        "confiance": "officielle"
+      },
+      {
+        "valeur": 1501.94,
+        "date_debut": "2026-12-01",
+        "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987",
+        "confiance": "officielle",
+        "note": "SMIC brut 1 897,35 € (décret 2026-1082) ; net selon communiqué gouvernemental."
+      }
+    ]
+  },
+  "bareme_fiscal_indicatif": {
+    "description": "Barème progressif de l'IR par part, revenus 2025 imposés en 2026 (loi de finances 2026, indexation +0,9 %). Indicatif.",
+    "source": "DGFIP_BAREME_IR",
+    "annee_revenus": 2025,
+    "confiance": "officielle",
+    "tranches": [
+      {
+        "de": 0,
+        "a": 11600,
+        "taux_pct": 0
+      },
+      {
+        "de": 11600,
+        "a": 29579,
+        "taux_pct": 11
+      },
+      {
+        "de": 29579,
+        "a": 84577,
+        "taux_pct": 30
+      },
+      {
+        "de": 84577,
+        "a": 181917,
+        "taux_pct": 41
+      },
+      {
+        "de": 181917,
+        "a": null,
+        "taux_pct": 45
+      }
+    ],
+    "abattement_frais_professionnels_pct": 10,
+    "csg_crds_activite_pct": 9.7,
+    "source_url": "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mon-impot-sur-le-revenu/comment-calculer-votre-impot-dapres-le-bareme-de-limpot-sur-le-revenu"
+  },
+  "curseurs_simulateur": {
+    "zone_logement": {
+      "options": [
+        "paris",
+        "petite_couronne",
+        "grande_metropole_province",
+        "province_hors_metropole"
+      ],
+      "defaut": "paris"
+    },
+    "statut_logement": {
+      "options": [
+        "locataire",
+        "proprietaire_credit",
+        "proprietaire_sans_credit"
+      ],
+      "defaut": "locataire"
+    },
+    "typologie": {
+      "options": [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "defaut": "T3"
+    },
+    "composition_menage": {
+      "options": [
+        "personne_seule",
+        "couple"
+      ],
+      "defaut": "personne_seule"
+    },
+    "double_residence": {
+      "description": "Résidence en circonscription + logement parisien",
+      "defaut": true
+    }
+  }
+}

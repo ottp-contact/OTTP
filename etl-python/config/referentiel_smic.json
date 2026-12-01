@@ -1,0 +1,59 @@
+{
+  "id": "REF:SMIC",
+  "nom": "Référentiel Étalon — Salarié au SMIC (temps plein)",
+  "badge": "Référentiel Pédagogique • Barème officiel DILA",
+  "date_verification": "2026-12-01",
+  "description": "Salarié(e) rémunéré(e) au SMIC à temps plein (35 h/semaine) toute sa carrière, en euros constants 2026. Sert d'étalon pour lire les montants des élus ; ce n'est pas une personne réelle.",
+  "smic": {
+    "periodes": [
+      {"date_debut": "2026-01-01", "horaire_brut": 12.02, "mensuel_brut": 1823.03, "mensuel_net": 1443.11,
+       "reference": "Décret n° 2025-1228 du 17 décembre 2025", "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053042520",
+       "source_net_url": "https://travail-emploi.gouv.fr/revalorisation-annuelle-du-smic-au-1er-janvier-2026", "confiance": "officielle"},
+      {"date_debut": "2026-12-01", "horaire_brut": 12.51, "mensuel_brut": 1897.35, "mensuel_net": 1501.94,
+       "reference": "Décret n° 2026-1082 du 25 novembre 2026", "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987",
+       "note": "Montant net indicatif publié par le Gouvernement (communiqué de revalorisation).", "confiance": "officielle"}
+    ],
+    "page_service_public": "https://www.service-public.fr/particuliers/vosdroits/F2300"
+  },
+  "carriere": {
+    "duree_complete_annees": 43,
+    "trimestres_requis": 172,
+    "age_depart": 64,
+    "generation": "née à partir de 1969 (âge légal 64 ans, 172 trimestres)",
+    "source_url": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000053227007",
+    "hypotheses": [
+      "Salaire constant au SMIC 2026 pendant toute la carrière (euros constants, sans inflation ni revalorisation).",
+      "Carrière complète sans interruption : 172 trimestres validés, départ à l'âge légal de 64 ans au taux plein.",
+      "Salaire annuel inférieur au plafond de la Sécurité sociale : tout est cotisé en tranche 1."
+    ]
+  },
+  "regime_general": {
+    "regle": "pension annuelle brute = salaire annuel moyen (25 meilleures années, plafonné au PASS) × 50 % × trimestres validés / trimestres requis",
+    "taux_plein_pct": 50,
+    "pass_annuel_2026": 48060,
+    "source_url": "https://www.info-retraite.fr/portail-info/sites/PortailInformationnel/home/mes-droits-a-la-retraite/age-et-montant-de-ma-retraite/en-synthese-1/quel-sera-le-montant-de-ma-ret-1.html",
+    "pass_source_url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html",
+    "note": "Le minimum contributif et les majorations (enfants, etc.) ne sont pas modélisés.",
+    "confiance": "officielle"
+  },
+  "agirc_arrco": {
+    "regle": "points annuels = salaire brut × (taux de cotisation ÷ taux d'appel) ÷ valeur d'achat du point ; pension annuelle = points × valeur de service du point",
+    "taux_cotisation_tranche1_pct": 6.20,
+    "taux_appel_pct": 127,
+    "valeur_achat_point_2026": 20.1877,
+    "valeur_service_point": [
+      {"date_debut": "2025-11-01", "valeur": 1.4386, "confiance": "officielle"},
+      {"date_debut": "2026-11-01", "valeur": 1.4587, "confiance": "a_verifier", "note": "Circulaire 2026-3-DT (source unique, non recoupée)."}
+    ],
+    "source_url": "https://reglementation.agirc-arrco.fr/home/baremes.html",
+    "source_achat_url": "https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes-1/valeur-d-achat-du-point-agirc-arrco.html",
+    "source_service_url": "https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes-1/valeur-de-service-du-point-agirc-arrco.html",
+    "source_cotisation_url": "https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes-1/cotisations-au-regime-agirc-arrco-en-2026.html",
+    "confiance": "officielle"
+  },
+  "limites": [
+    "Personne type fictive : un salaire réel évolue au cours de la carrière.",
+    "Montants de retraite bruts, avant CSG, CRDS et Casa.",
+    "Le SMIC est revalorisé chaque année : les cumuls sont exprimés en euros constants 2026."
+  ]
+}

@@ -1,0 +1,1463 @@
+{
+  "meta": {
+    "version": "2026.12-s2",
+    "description": "Barèmes indemnitaires officiels (historiques et actuels) utilisés par l'ETL OTTP. Montants mensuels bruts en euros sauf mention contraire. Toute valeur 'confiance: a_verifier' doit être recoupée avec la source avant publication.",
+    "niveaux_confiance": {
+      "officielle": "Valeur lue sur la source officielle citée (champ 'source_url') à la date de vérification.",
+      "derivee": "Valeur calculée à partir de taux officiels et de la valeur de l'indice brut terminal.",
+      "a_verifier": "Valeur de travail issue de publications secondaires ; à recouper sur Légifrance / AN / Sénat."
+    },
+    "note_liens": "URL Légifrance vérifiées le 2026-12-01 (identifiants JORFTEXT/LEGITEXT ; liens au niveau du texte, de la section ou du code — l'article est précisé dans le titre).",
+    "date_verification": "2026-12-01"
+  },
+  "references_legales": {
+    "ORD_58_1210": {
+      "titre": "Ordonnance n° 58-1210 du 13 décembre 1958 portant loi organique relative à l'indemnité des membres du Parlement (art. 4 modifié par la LO n° 2023-1059)",
+      "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000705195"
+    },
+    "LO_2014_125": {
+      "titre": "Loi organique n° 2014-125 du 14 février 2014 interdisant le cumul de fonctions exécutives locales avec le mandat de député ou de sénateur",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000028600521"
+    },
+    "LO_2000_294": {
+      "titre": "Loi organique n° 2000-294 du 5 avril 2000 relative aux incompatibilités entre mandats électoraux",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000399110"
+    },
+    "CODE_ELECTORAL_LO141": {
+      "titre": "Code électoral, art. LO141 (cumul mandat parlementaire / mandats locaux)",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070239/LEGISCTA000006148466/"
+    },
+    "CODE_ELECTORAL_LO141_1": {
+      "titre": "Code électoral, art. LO141-1 (incompatibilité fonctions exécutives locales)",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070239/LEGISCTA000006148466/"
+    },
+    "CGCT_L2123_20": {
+      "titre": "CGCT, art. L2123-20 (plafond indemnitaire des élus locaux cumulant)",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192264/"
+    },
+    "CGCT_L2123_23": {
+      "titre": "CGCT, art. L2123-23 (indemnités des maires)",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192264/"
+    },
+    "CGCT_L2123_24": {
+      "titre": "CGCT, art. L2123-24 (indemnités des adjoints)",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192264/"
+    },
+    "CGCT_L2123_24_1": {
+      "titre": "CGCT, art. L2123-24-1 (indemnités des conseillers municipaux)",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192264/"
+    },
+    "CGCT_L3123_16": {
+      "titre": "CGCT, art. L3123-16 (indemnités des conseillers départementaux)",
+      "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633"
+    },
+    "CGCT_L3123_17": {
+      "titre": "CGCT, art. L3123-17 (président et vice-présidents du conseil départemental)",
+      "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633"
+    },
+    "CGCT_L4135_16": {
+      "titre": "CGCT, art. L4135-16 (indemnités des conseillers régionaux)",
+      "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633"
+    },
+    "CGCT_L4135_17": {
+      "titre": "CGCT, art. L4135-17 (président et vice-présidents du conseil régional)",
+      "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633"
+    },
+    "CGCT_R5214_1": {
+      "titre": "CGCT, art. R5214-1 (communautés de communes)",
+      "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633"
+    },
+    "CGCT_R5216_1": {
+      "titre": "CGCT, art. R5216-1 (communautés d'agglomération)",
+      "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633"
+    },
+    "DECRET_2012_983": {
+      "titre": "Décret n° 2012-983 du 23 août 2012 relatif au traitement du Président de la République et des membres du Gouvernement",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000026310466"
+    },
+    "STATUT_DEPUTES_PE": {
+      "titre": "Décision 2005/684/CE du Parlement européen portant adoption du statut des députés au Parlement européen",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32005D0684"
+    },
+    "DECRET_POINT_INDICE": {
+      "titre": "Décret n° 85-1148 du 24 octobre 1985 (rémunération des personnels civils et militaires de l'État) et décrets de revalorisation de la valeur du point",
+      "url": "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006064738/"
+    },
+    "REGLEMENT_AN_PENSIONS": {
+      "titre": "Règlement de la Caisse de pensions des députés et des anciens députés (art. 21 : valeur de l'annuité ; art. 51 : cumul des pensions)",
+      "url": "https://www2.assemblee-nationale.fr/static/CRD-janvier-2018.pdf"
+    },
+    "REGLEMENT_SENAT_PENSIONS": {
+      "titre": "Sénat — Bureau du 12 juillet 2023 : transposition de la réforme des retraites à la Caisse des retraites des anciens sénateurs",
+      "url": "https://www.senat.fr/salle-de-presse/communiques-de-presse/presse/12-07-2023/bureau-du-senat-du-12-juillet-2023.html"
+    },
+    "DECRET_70_1277_IRCANTEC": {
+      "titre": "Décret n° 70-1277 du 23 décembre 1970 portant création de l'IRCANTEC",
+      "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000306984"
+    },
+    "LOI_2025_1249": {
+      "titre": "Loi n° 2025-1249 du 22 décembre 2025 portant création d'un statut de l'élu local",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053142169"
+    },
+    "DECRET_2026_380": {
+      "titre": "Décret n° 2026-380 du 15 mai 2026 (indemnités des présidents et vice-présidents d'EPCI)",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054110796"
+    },
+    "LFSS_2026_ART105": {
+      "titre": "Loi n° 2025-1403 du 30 décembre 2025 (LFSS 2026), art. 105 — âge légal et durée d'assurance (suspension de la réforme 2023)",
+      "url": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000053227007"
+    },
+    "FICHE_AN_7": {
+      "titre": "Assemblée nationale — Fiche de synthèse n° 7 : La situation matérielle du député (janvier 2026)",
+      "url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+    },
+    "PE_FAQ_REMUNERATION": {
+      "titre": "Parlement européen — Règles applicables aux députés (rémunération, indemnités, pension)",
+      "url": "https://www.europarl.europa.eu/meps/fr/about/meps"
+    },
+    "IRCANTEC_PARAMETRES": {
+      "titre": "IRCANTEC — Paramètres utilisés (valeur du point, salaire de référence, taux)",
+      "url": "https://www.ircantec.retraites.fr/employeur/parametres-utilises-ircantec"
+    },
+    "URSSAF_PASS": {
+      "titre": "Urssaf — Plafonds de la Sécurité sociale",
+      "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html"
+    }
+  },
+  "indice_brut_terminal": {
+    "description": "Montant mensuel brut de l'indice brut terminal de l'échelle indiciaire de la fonction publique (IBT), base de calcul des indemnités des élus locaux (taux exprimés en % de l'IBT).",
+    "reference": "DECRET_POINT_INDICE",
+    "periodes": [
+      {
+        "date_debut": "2010-07-01",
+        "indice_brut": 1015,
+        "indice_majore": 821,
+        "valeur_point_mensuel": 4.6303,
+        "montant_mensuel_brut": 3801.47,
+        "confiance": "derivee"
+      },
+      {
+        "date_debut": "2017-01-01",
+        "indice_brut": 1022,
+        "indice_majore": 826,
+        "valeur_point_mensuel": 4.6581,
+        "montant_mensuel_brut": 3847.59,
+        "confiance": "derivee"
+      },
+      {
+        "date_debut": "2017-02-01",
+        "indice_brut": 1022,
+        "indice_majore": 826,
+        "valeur_point_mensuel": 4.686,
+        "montant_mensuel_brut": 3870.66,
+        "confiance": "derivee"
+      },
+      {
+        "date_debut": "2019-01-01",
+        "indice_brut": 1027,
+        "indice_majore": 830,
+        "valeur_point_mensuel": 4.686,
+        "montant_mensuel_brut": 3889.4,
+        "confiance": "derivee"
+      },
+      {
+        "date_debut": "2022-07-01",
+        "indice_brut": 1027,
+        "indice_majore": 830,
+        "valeur_point_mensuel": 4.85,
+        "montant_mensuel_brut": 4025.53,
+        "confiance": "derivee"
+      },
+      {
+        "date_debut": "2023-07-01",
+        "indice_brut": 1027,
+        "indice_majore": 830,
+        "valeur_point_mensuel": 4.9228,
+        "montant_mensuel_brut": 4085.92,
+        "confiance": "derivee"
+      },
+      {
+        "date_debut": "2024-01-01",
+        "indice_brut": 1027,
+        "indice_majore": 835,
+        "valeur_point_mensuel": 4.9228,
+        "montant_mensuel_brut": 4110.53,
+        "confiance": "derivee"
+      }
+    ],
+    "source_url": "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006064738/",
+    "note": "Valeur annuelle du point (indice majoré 100) : 5 907,34 € depuis le 1er juillet 2023 (décret 85-1148, art. 3) ; aucune revalorisation ultérieure relevée au 2026-12-01."
+  },
+  "parlementaires": {
+    "indemnite_parlementaire": {
+      "description": "Indemnité parlementaire (identique AN et Sénat) : base + indemnité de résidence (3 % de la base) + indemnité de fonction (25 % de base+résidence). 'taux_net_indicatif' = ratio net/brut estimé (CSG, CRDS, cotisations pension, chômage) — Vue B uniquement.",
+      "reference": "ORD_58_1210",
+      "source_publication": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute",
+      "periodes": [
+        {
+          "date_debut": "1997-01-01",
+          "base_brut": 5148.0,
+          "residence_brut": 154.44,
+          "fonction_brut": 1325.61,
+          "total_brut": 6628.05,
+          "taux_net_indicatif": 0.78,
+          "confiance": "a_verifier"
+        },
+        {
+          "date_debut": "2010-07-01",
+          "base_brut": 5514.68,
+          "residence_brut": 165.44,
+          "fonction_brut": 1420.03,
+          "total_brut": 7100.15,
+          "taux_net_indicatif": 0.77,
+          "confiance": "a_verifier"
+        },
+        {
+          "date_debut": "2017-02-01",
+          "base_brut": 5599.8,
+          "residence_brut": 167.99,
+          "fonction_brut": 1441.95,
+          "total_brut": 7209.74,
+          "taux_net_indicatif": 0.77,
+          "confiance": "a_verifier"
+        },
+        {
+          "date_debut": "2019-01-01",
+          "base_brut": 5623.23,
+          "residence_brut": 168.7,
+          "fonction_brut": 1447.98,
+          "total_brut": 7239.91,
+          "taux_net_indicatif": 0.77,
+          "confiance": "a_verifier"
+        },
+        {
+          "date_debut": "2022-07-01",
+          "base_brut": 5820.04,
+          "residence_brut": 174.6,
+          "fonction_brut": 1498.66,
+          "total_brut": 7493.3,
+          "taux_net_indicatif": 0.77,
+          "confiance": "a_verifier"
+        },
+        {
+          "date_debut": "2023-07-01",
+          "base_brut": 5907.34,
+          "residence_brut": 177.22,
+          "fonction_brut": 1521.14,
+          "total_brut": 7605.7,
+          "taux_net_indicatif": 0.77,
+          "confiance": "derivee",
+          "note": "Dérivée : valeur 2022 × 1,015 (revalorisation du point au 1er juillet 2023)."
+        },
+        {
+          "date_debut": "2024-01-01",
+          "base_brut": 5931.95,
+          "residence_brut": 177.96,
+          "fonction_brut": 1527.48,
+          "total_brut": 7637.39,
+          "net_mensuel": 5953.34,
+          "taux_net_indicatif": 0.7795,
+          "retenues": {
+            "pension_10_85_pct": 828.66,
+            "csg_crds": 740.83,
+            "famdre": 76.37,
+            "transition_professionnelle": 38.19
+          },
+          "confiance": "officielle",
+          "source_url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute",
+          "note": "Montants « depuis le 1er janvier 2024 » publiés par l'AN (fiche actualisée janvier 2026). Correction : la valeur 7 660,66 € utilisée au Sprint 1 était erronée."
+        }
+      ]
+    },
+    "plafond_cumul_indemnitaire": {
+      "description": "Un parlementaire titulaire de mandats locaux ne peut percevoir, au total, plus d'une fois et demie le montant de l'indemnité parlementaire de base. Les indemnités locales sont écrêtées au-delà.",
+      "reference": "ORD_58_1210",
+      "article": "Art. 4",
+      "periodes": [
+        {
+          "date_debut": "1992-01-01",
+          "date_fin": "2017-06-30",
+          "coefficient_base": 1.5,
+          "ecretement_reversible": true,
+          "note": "Avant la LO 2014-125 : l'écrêtement pouvait être reversé à d'autres élus de la collectivité (pratique supprimée).",
+          "confiance": "a_verifier"
+        },
+        {
+          "date_debut": "2017-07-01",
+          "date_fin": null,
+          "coefficient_base": 1.5,
+          "ecretement_reversible": false,
+          "note": "Après l'entrée en vigueur de la LO 2014-125 (renouvellements de 2017), la part écrêtée reste acquise au budget de la collectivité.",
+          "confiance": "officielle",
+          "source_url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+        }
+      ],
+      "controle_officiel": {
+        "plafond_indemnites_locales_mensuel": 2965.98,
+        "date": "2024-01-01",
+        "source_url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute",
+        "note": "= 0,5 × 5 931,95 € : cohérent avec la règle implémentée (base + locales ≤ 1,5 × base)."
+      }
+    },
+    "regles_cumul_mandats": [
+      {
+        "id": "max_un_mandat_local",
+        "date_debut": "2002-06-19",
+        "date_fin": null,
+        "description": "Un parlementaire ne peut détenir plus d'un mandat local parmi : conseiller régional, départemental, de Paris, municipal (commune ≥ 1 000 hab.), Assemblée de Corse.",
+        "reference": "LO_2000_294",
+        "article": "Code électoral LO141",
+        "confiance": "officielle"
+      },
+      {
+        "id": "incompatibilite_executif_local",
+        "date_debut": "2017-03-31",
+        "date_application": "2017-06-18",
+        "date_fin": null,
+        "description": "Incompatibilité du mandat parlementaire avec toute fonction exécutive locale (maire, adjoint, président/vice-président de département, région, EPCI…). Applicable à compter du premier renouvellement suivant le 31 mars 2017 (législatives de juin 2017, sénatoriales de septembre 2017).",
+        "reference": "LO_2014_125",
+        "article": "Code électoral LO141-1",
+        "confiance": "officielle"
+      },
+      {
+        "id": "incompatibilite_parlement_europeen",
+        "date_debut": "2002-06-19",
+        "date_fin": null,
+        "description": "Incompatibilité entre mandat de député/sénateur et mandat de représentant au Parlement européen.",
+        "reference": "LO_2000_294",
+        "confiance": "officielle"
+      },
+      {
+        "id": "incompatibilite_gouvernement",
+        "date_debut": "1958-10-04",
+        "date_fin": null,
+        "description": "Les fonctions de membre du Gouvernement sont incompatibles avec tout mandat parlementaire (Constitution, art. 23). Le parlementaire nommé est remplacé un mois après sa nomination.",
+        "reference": "ORD_58_1210",
+        "confiance": "officielle"
+      }
+    ],
+    "moyens": {
+      "description": "Moyens mensuels mis à disposition des députés (hors indemnité). Ne constituent pas une rémunération.",
+      "reference": "FICHE_AN_7",
+      "dotation_fonctionnement_parlementaire": [
+        {
+          "date_debut": "2026-01-01",
+          "montant_mensuel": 7238.04,
+          "zone": "metropole",
+          "confiance": "officielle",
+          "source_url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute",
+          "note": "DFP : fusion de l'AFM et de la dotation matérielle (arrêté du Bureau n° 34/XVII du 2 juillet 2025)."
+        }
+      ],
+      "avance_frais_mandat_avant_2026": {
+        "statut": "NON_DISPONIBLE",
+        "note": "Montant de l'AFM avant 2026 non recoupé sur source officielle : laissé à NULL."
+      },
+      "credit_collaborateurs": [
+        {
+          "date_debut": "2026-01-01",
+          "montant_mensuel": 11463.0,
+          "confiance": "officielle",
+          "source_url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute",
+          "note": "Montant publié dans la fiche actualisée en janvier 2026 ; date d'effet exacte non précisée."
+        }
+      ],
+      "dotation_hebergement_paris_max": {
+        "montant_mensuel": 1200.0,
+        "confiance": "officielle",
+        "source_url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+      }
+    }
+  },
+  "gouvernement": {
+    "description": "Depuis le 15 mai 2012, traitement = coefficient × moyenne des traitements hors échelle (= indemnité parlementaire de base), + indemnité de résidence 3 % + indemnité de fonction 25 %.",
+    "reference": "DECRET_2012_983",
+    "periodes": [
+      {
+        "date_debut": "2002-05-07",
+        "fonction": "Premier ministre",
+        "montant_mensuel_brut": 21300.0,
+        "confiance": "a_verifier",
+        "note": "Montant ancien (décret n° 2002-1058, abrogé) : valeur au 1er semestre 2012 citée lors de la réduction de 30 %.",
+        "date_fin": "2012-05-14"
+      },
+      {
+        "date_debut": "2002-05-07",
+        "fonction": "Ministre",
+        "montant_mensuel_brut": 14200.0,
+        "confiance": "a_verifier",
+        "note": "Montant ancien (décret n° 2002-1058, abrogé) : valeur au 1er semestre 2012 citée lors de la réduction de 30 %.",
+        "date_fin": "2012-05-14"
+      },
+      {
+        "date_debut": "2002-05-07",
+        "fonction": "Ministre délégué",
+        "montant_mensuel_brut": 13490.0,
+        "confiance": "a_verifier",
+        "note": "Montant ancien (décret n° 2002-1058, abrogé) : valeur au 1er semestre 2012 citée lors de la réduction de 30 %.",
+        "date_fin": "2012-05-14"
+      },
+      {
+        "date_debut": "2002-05-07",
+        "fonction": "Secrétaire d'État",
+        "montant_mensuel_brut": 13490.0,
+        "confiance": "a_verifier",
+        "note": "Montant ancien (décret n° 2002-1058, abrogé) : valeur au 1er semestre 2012 citée lors de la réduction de 30 %.",
+        "date_fin": "2012-05-14"
+      }
+    ],
+    "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000026310466/",
+    "coefficients": [
+      {
+        "date_debut": "2012-05-15",
+        "fonction": "Premier ministre",
+        "coefficient_base": 2.1,
+        "confiance": "officielle",
+        "note": "Art. 1 (au plus 2 × la moyenne) + art. 3 (majoration de 5 %). Contrôle : 5 514,68 × 2,1 × 1,2875 = 14 910 € (montant 2012)."
+      },
+      {
+        "date_debut": "2012-05-15",
+        "fonction": "Ministre",
+        "coefficient_base": 1.4,
+        "confiance": "officielle",
+        "note": "Art. 2. Contrôle : 5 514,68 × 1,4 × 1,2875 = 9 940 € (montant 2012)."
+      },
+      {
+        "date_debut": "2012-05-15",
+        "fonction": "Ministre délégué",
+        "coefficient_base": 1.4,
+        "confiance": "officielle",
+        "note": "Art. 2."
+      },
+      {
+        "date_debut": "2012-05-15",
+        "fonction": "Secrétaire d'État",
+        "coefficient_base": 1.33,
+        "confiance": "a_verifier",
+        "note": "Coefficient implicite du montant 2012 publié (9 443 €) ; non visible dans la version consolidée de l'art. 2."
+      }
+    ],
+    "multiplicateur_residence_fonction": 1.2875
+  },
+  "deputes_europeens": {
+    "description": "Salaire brut mensuel des députés au Parlement européen : 38,5 % du traitement de base d'un juge à la Cour de justice de l'UE. Impôt communautaire et cotisations retenues à la source.",
+    "reference": "STATUT_DEPUTES_PE",
+    "article": "Art. 10",
+    "periodes": [
+      {
+        "date_debut": "2009-07-14",
+        "montant_mensuel_brut": 7665.0,
+        "confiance": "a_verifier"
+      },
+      {
+        "date_debut": "2019-07-01",
+        "montant_mensuel_brut": 8932.86,
+        "confiance": "a_verifier"
+      },
+      {
+        "date_debut": "2025-01-01",
+        "montant_mensuel_brut": 11255.26,
+        "net_mensuel": 8772.7,
+        "confiance": "officielle",
+        "source_url": "https://www.europarl.europa.eu/meps/fr/about/meps"
+      }
+    ],
+    "moyens": {
+      "indemnite_frais_generaux_2025": 4950,
+      "frais_personnel_max_2026": 32072,
+      "source_url": "https://www.europarl.europa.eu/meps/fr/about/meps",
+      "confiance": "officielle"
+    }
+  },
+  "elus_locaux": {
+    "description": "Taux maximaux en % de l'indice brut terminal (IBT). 'pop_min' inclus, strates de population légale (INSEE). Barèmes en vigueur depuis la loi n° 2019-1461 (Engagement et proximité) pour les communes < 3 500 hab.",
+    "plafond_cumul_local": {
+      "coefficient_base_parlementaire": 1.5,
+      "reference": "CGCT_L2123_20",
+      "confiance": "officielle"
+    },
+    "fonctions": {
+      "maire": {
+        "reference": "CGCT_L2123_23",
+        "periodes": [
+          {
+            "date_debut": "2002-02-27",
+            "date_fin": "2019-12-28",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 17.0
+              },
+              {
+                "pop_min": 500,
+                "taux_ibt": 31.0
+              },
+              {
+                "pop_min": 1000,
+                "taux_ibt": 43.0
+              },
+              {
+                "pop_min": 3500,
+                "taux_ibt": 55.0
+              },
+              {
+                "pop_min": 10000,
+                "taux_ibt": 65.0
+              },
+              {
+                "pop_min": 20000,
+                "taux_ibt": 90.0
+              },
+              {
+                "pop_min": 50000,
+                "taux_ibt": 110.0
+              },
+              {
+                "pop_min": 100000,
+                "taux_ibt": 145.0
+              }
+            ],
+            "confiance": "a_verifier"
+          },
+          {
+            "date_debut": "2019-12-29",
+            "date_fin": "2025-12-23",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 25.5
+              },
+              {
+                "pop_min": 500,
+                "taux_ibt": 40.3
+              },
+              {
+                "pop_min": 1000,
+                "taux_ibt": 51.6
+              },
+              {
+                "pop_min": 3500,
+                "taux_ibt": 55.0
+              },
+              {
+                "pop_min": 10000,
+                "taux_ibt": 65.0
+              },
+              {
+                "pop_min": 20000,
+                "taux_ibt": 90.0
+              },
+              {
+                "pop_min": 50000,
+                "taux_ibt": 110.0
+              },
+              {
+                "pop_min": 100000,
+                "taux_ibt": 145.0
+              }
+            ],
+            "confiance": "a_verifier"
+          },
+          {
+            "date_debut": "2025-12-24",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 28.1
+              },
+              {
+                "pop_min": 500,
+                "taux_ibt": 44.3
+              },
+              {
+                "pop_min": 1000,
+                "taux_ibt": 55.7
+              },
+              {
+                "pop_min": 3500,
+                "taux_ibt": 58.3
+              },
+              {
+                "pop_min": 10000,
+                "taux_ibt": 67.6
+              },
+              {
+                "pop_min": 20000,
+                "taux_ibt": 90.0
+              },
+              {
+                "pop_min": 50000,
+                "taux_ibt": 110.0
+              },
+              {
+                "pop_min": 100000,
+                "taux_ibt": 145.0
+              }
+            ],
+            "confiance": "officielle",
+            "source_url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192264/",
+            "reference": "LOI_2025_1249",
+            "note": "Barème maximal ; le conseil peut voter moins. Majoration possible de 40 % (≥ 100 000 hab.) non modélisée."
+          }
+        ]
+      },
+      "adjoint_maire": {
+        "reference": "CGCT_L2123_24",
+        "periodes": [
+          {
+            "date_debut": "2002-02-27",
+            "date_fin": "2019-12-28",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 6.6
+              },
+              {
+                "pop_min": 500,
+                "taux_ibt": 8.25
+              },
+              {
+                "pop_min": 1000,
+                "taux_ibt": 16.5
+              },
+              {
+                "pop_min": 3500,
+                "taux_ibt": 22.0
+              },
+              {
+                "pop_min": 10000,
+                "taux_ibt": 27.5
+              },
+              {
+                "pop_min": 20000,
+                "taux_ibt": 33.0
+              },
+              {
+                "pop_min": 50000,
+                "taux_ibt": 44.0
+              },
+              {
+                "pop_min": 100000,
+                "taux_ibt": 66.0
+              },
+              {
+                "pop_min": 200001,
+                "taux_ibt": 72.5
+              }
+            ],
+            "confiance": "a_verifier"
+          },
+          {
+            "date_debut": "2019-12-29",
+            "date_fin": "2025-12-23",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 9.9
+              },
+              {
+                "pop_min": 500,
+                "taux_ibt": 10.7
+              },
+              {
+                "pop_min": 1000,
+                "taux_ibt": 19.8
+              },
+              {
+                "pop_min": 3500,
+                "taux_ibt": 22.0
+              },
+              {
+                "pop_min": 10000,
+                "taux_ibt": 27.5
+              },
+              {
+                "pop_min": 20000,
+                "taux_ibt": 33.0
+              },
+              {
+                "pop_min": 50000,
+                "taux_ibt": 44.0
+              },
+              {
+                "pop_min": 100000,
+                "taux_ibt": 66.0
+              },
+              {
+                "pop_min": 200001,
+                "taux_ibt": 72.5
+              }
+            ],
+            "confiance": "a_verifier"
+          },
+          {
+            "date_debut": "2025-12-24",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 10.89
+              },
+              {
+                "pop_min": 500,
+                "taux_ibt": 11.77
+              },
+              {
+                "pop_min": 1000,
+                "taux_ibt": 21.38
+              },
+              {
+                "pop_min": 3500,
+                "taux_ibt": 23.32
+              },
+              {
+                "pop_min": 10000,
+                "taux_ibt": 28.6
+              },
+              {
+                "pop_min": 20000,
+                "taux_ibt": 33.0
+              },
+              {
+                "pop_min": 50000,
+                "taux_ibt": 44.0
+              },
+              {
+                "pop_min": 100000,
+                "taux_ibt": 66.0
+              },
+              {
+                "pop_min": 200001,
+                "taux_ibt": 72.5
+              }
+            ],
+            "confiance": "officielle",
+            "source_url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192264/",
+            "reference": "LOI_2025_1249"
+          }
+        ]
+      },
+      "conseiller_municipal": {
+        "reference": "CGCT_L2123_24_1",
+        "note": "Communes < 100 000 hab. : pas d'indemnité de droit (seulement par prélèvement sur l'enveloppe maire/adjoints) — estimée à 0.",
+        "periodes": [
+          {
+            "date_debut": "2016-01-01",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": null
+              },
+              {
+                "pop_min": 100000,
+                "taux_ibt": 6.0
+              }
+            ],
+            "confiance": "officielle",
+            "source_url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192264/",
+            "note": "≥ 100 000 hab. : maximum 6 % (L2123-24-1 I). < 100 000 hab. : indemnité possible dans l'enveloppe maire/adjoints, non déterminable depuis l'Open Data → NULL (jamais 0 par défaut)."
+          }
+        ]
+      },
+      "conseiller_departemental": {
+        "reference": "CGCT_L3123_16",
+        "base_population": "departement",
+        "periodes": [
+          {
+            "date_debut": "2002-02-27",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 40.0
+              },
+              {
+                "pop_min": 250000,
+                "taux_ibt": 50.0
+              },
+              {
+                "pop_min": 500000,
+                "taux_ibt": 60.0
+              },
+              {
+                "pop_min": 1000000,
+                "taux_ibt": 65.0
+              },
+              {
+                "pop_min": 1250000,
+                "taux_ibt": 70.0
+              }
+            ],
+            "confiance": "a_verifier"
+          }
+        ]
+      },
+      "president_conseil_departemental": {
+        "reference": "CGCT_L3123_17",
+        "base_population": "departement",
+        "periodes": [
+          {
+            "date_debut": "2002-02-27",
+            "date_fin": "2025-12-23",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 145.0
+              }
+            ],
+            "confiance": "a_verifier"
+          },
+          {
+            "date_debut": "2025-12-24",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": null
+              }
+            ],
+            "confiance": "a_verifier",
+            "reference": "LOI_2025_1249",
+            "note": "Barème réécrit par la loi n° 2025-1249 (art. 3) et, pour les EPCI, le décret n° 2026-380 : nouveaux taux non intégrés → NULL (non disponible)."
+          }
+        ]
+      },
+      "vice_president_conseil_departemental": {
+        "reference": "CGCT_L3123_17",
+        "base_population": "departement",
+        "note": "Indemnité de conseiller majorée de 40 % (vice-président ayant délégation).",
+        "majoration_sur": "conseiller_departemental",
+        "coefficient_majoration": 1.4,
+        "periodes": [
+          {
+            "date_debut": "2002-02-27",
+            "date_fin": "2025-12-23",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 56.0
+              },
+              {
+                "pop_min": 250000,
+                "taux_ibt": 70.0
+              },
+              {
+                "pop_min": 500000,
+                "taux_ibt": 84.0
+              },
+              {
+                "pop_min": 1000000,
+                "taux_ibt": 91.0
+              },
+              {
+                "pop_min": 1250000,
+                "taux_ibt": 98.0
+              }
+            ],
+            "confiance": "derivee"
+          },
+          {
+            "date_debut": "2025-12-24",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": null
+              }
+            ],
+            "confiance": "a_verifier",
+            "reference": "LOI_2025_1249",
+            "note": "Barème réécrit par la loi n° 2025-1249 (art. 3) et, pour les EPCI, le décret n° 2026-380 : nouveaux taux non intégrés → NULL (non disponible)."
+          }
+        ]
+      },
+      "conseiller_regional": {
+        "reference": "CGCT_L4135_16",
+        "base_population": "region",
+        "periodes": [
+          {
+            "date_debut": "2002-02-27",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 40.0
+              },
+              {
+                "pop_min": 1000000,
+                "taux_ibt": 50.0
+              },
+              {
+                "pop_min": 2000000,
+                "taux_ibt": 60.0
+              },
+              {
+                "pop_min": 3000000,
+                "taux_ibt": 70.0
+              }
+            ],
+            "confiance": "a_verifier"
+          }
+        ]
+      },
+      "president_conseil_regional": {
+        "reference": "CGCT_L4135_17",
+        "base_population": "region",
+        "periodes": [
+          {
+            "date_debut": "2002-02-27",
+            "date_fin": "2025-12-23",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 145.0
+              }
+            ],
+            "confiance": "a_verifier"
+          },
+          {
+            "date_debut": "2025-12-24",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": null
+              }
+            ],
+            "confiance": "a_verifier",
+            "reference": "LOI_2025_1249",
+            "note": "Barème réécrit par la loi n° 2025-1249 (art. 3) et, pour les EPCI, le décret n° 2026-380 : nouveaux taux non intégrés → NULL (non disponible)."
+          }
+        ]
+      },
+      "vice_president_conseil_regional": {
+        "reference": "CGCT_L4135_17",
+        "base_population": "region",
+        "majoration_sur": "conseiller_regional",
+        "coefficient_majoration": 1.4,
+        "periodes": [
+          {
+            "date_debut": "2002-02-27",
+            "date_fin": "2025-12-23",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 56.0
+              },
+              {
+                "pop_min": 1000000,
+                "taux_ibt": 70.0
+              },
+              {
+                "pop_min": 2000000,
+                "taux_ibt": 84.0
+              },
+              {
+                "pop_min": 3000000,
+                "taux_ibt": 98.0
+              }
+            ],
+            "confiance": "derivee"
+          },
+          {
+            "date_debut": "2025-12-24",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": null
+              }
+            ],
+            "confiance": "a_verifier",
+            "reference": "LOI_2025_1249",
+            "note": "Barème réécrit par la loi n° 2025-1249 (art. 3) et, pour les EPCI, le décret n° 2026-380 : nouveaux taux non intégrés → NULL (non disponible)."
+          }
+        ]
+      },
+      "president_epci_cc": {
+        "reference": "CGCT_R5214_1",
+        "base_population": "epci",
+        "periodes": [
+          {
+            "date_debut": "2004-07-01",
+            "date_fin": "2025-12-23",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 12.75
+              },
+              {
+                "pop_min": 500,
+                "taux_ibt": 23.25
+              },
+              {
+                "pop_min": 1000,
+                "taux_ibt": 32.25
+              },
+              {
+                "pop_min": 3500,
+                "taux_ibt": 41.25
+              },
+              {
+                "pop_min": 10000,
+                "taux_ibt": 48.75
+              },
+              {
+                "pop_min": 20000,
+                "taux_ibt": 67.5
+              },
+              {
+                "pop_min": 50000,
+                "taux_ibt": 82.49
+              }
+            ],
+            "confiance": "a_verifier"
+          },
+          {
+            "date_debut": "2025-12-24",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": null
+              }
+            ],
+            "confiance": "a_verifier",
+            "reference": "LOI_2025_1249",
+            "note": "Barème réécrit par la loi n° 2025-1249 (art. 3) et, pour les EPCI, le décret n° 2026-380 : nouveaux taux non intégrés → NULL (non disponible)."
+          }
+        ]
+      },
+      "vice_president_epci_cc": {
+        "reference": "CGCT_R5214_1",
+        "base_population": "epci",
+        "periodes": [
+          {
+            "date_debut": "2004-07-01",
+            "date_fin": "2025-12-23",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 4.95
+              },
+              {
+                "pop_min": 500,
+                "taux_ibt": 6.19
+              },
+              {
+                "pop_min": 1000,
+                "taux_ibt": 12.37
+              },
+              {
+                "pop_min": 3500,
+                "taux_ibt": 16.5
+              },
+              {
+                "pop_min": 10000,
+                "taux_ibt": 20.63
+              },
+              {
+                "pop_min": 20000,
+                "taux_ibt": 24.73
+              },
+              {
+                "pop_min": 50000,
+                "taux_ibt": 33.0
+              }
+            ],
+            "confiance": "a_verifier"
+          },
+          {
+            "date_debut": "2025-12-24",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": null
+              }
+            ],
+            "confiance": "a_verifier",
+            "reference": "LOI_2025_1249",
+            "note": "Barème réécrit par la loi n° 2025-1249 (art. 3) et, pour les EPCI, le décret n° 2026-380 : nouveaux taux non intégrés → NULL (non disponible)."
+          }
+        ]
+      },
+      "president_epci_agglo": {
+        "reference": "CGCT_R5216_1",
+        "base_population": "epci",
+        "note": "Communautés d'agglomération, communautés urbaines et métropoles.",
+        "periodes": [
+          {
+            "date_debut": "2004-07-01",
+            "date_fin": "2025-12-23",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 90.0
+              },
+              {
+                "pop_min": 50000,
+                "taux_ibt": 110.0
+              },
+              {
+                "pop_min": 100000,
+                "taux_ibt": 145.0
+              }
+            ],
+            "confiance": "a_verifier"
+          },
+          {
+            "date_debut": "2025-12-24",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": null
+              }
+            ],
+            "confiance": "a_verifier",
+            "reference": "LOI_2025_1249",
+            "note": "Barème réécrit par la loi n° 2025-1249 (art. 3) et, pour les EPCI, le décret n° 2026-380 : nouveaux taux non intégrés → NULL (non disponible)."
+          }
+        ]
+      },
+      "vice_president_epci_agglo": {
+        "reference": "CGCT_R5216_1",
+        "base_population": "epci",
+        "periodes": [
+          {
+            "date_debut": "2004-07-01",
+            "date_fin": "2025-12-23",
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 33.0
+              },
+              {
+                "pop_min": 50000,
+                "taux_ibt": 44.0
+              },
+              {
+                "pop_min": 100000,
+                "taux_ibt": 66.0
+              },
+              {
+                "pop_min": 200000,
+                "taux_ibt": 72.5
+              }
+            ],
+            "confiance": "a_verifier"
+          },
+          {
+            "date_debut": "2025-12-24",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": null
+              }
+            ],
+            "confiance": "a_verifier",
+            "reference": "LOI_2025_1249",
+            "note": "Barème réécrit par la loi n° 2025-1249 (art. 3) et, pour les EPCI, le décret n° 2026-380 : nouveaux taux non intégrés → NULL (non disponible)."
+          }
+        ]
+      },
+      "conseiller_communautaire_cc": {
+        "reference": "CGCT_R5214_1",
+        "base_population": "epci",
+        "note": "Indemnité non déterminable depuis l'Open Data → NULL.",
+        "periodes": [
+          {
+            "date_debut": "2004-07-01",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": null
+              }
+            ],
+            "confiance": "a_verifier"
+          }
+        ]
+      },
+      "conseiller_communautaire": {
+        "reference": "CGCT_R5216_1",
+        "base_population": "epci",
+        "note": "Indemnité de droit uniquement dans les EPCI à fiscalité propre ≥ 100 000 hab. (hors communautés de communes).",
+        "periodes": [
+          {
+            "date_debut": "2004-07-01",
+            "date_fin": null,
+            "strates": [
+              {
+                "pop_min": 0,
+                "taux_ibt": 0.0
+              },
+              {
+                "pop_min": 100000,
+                "taux_ibt": 6.0
+              }
+            ],
+            "confiance": "a_verifier"
+          }
+        ]
+      }
+    }
+  },
+  "retraite": {
+    "age_legal_fr": {
+      "reference": "LFSS_2026_ART105",
+      "confiance": "officielle",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000053227007",
+      "note": "Code de la sécurité sociale L161-17-2 modifié par la LFSS 2026 (suspension de la réforme 2023 pour les générations 1963 à mars 1965). Âges antérieurs à 1955 : loi 2010-1330.",
+      "table": [
+        {
+          "ne_avant": "1951-07-01",
+          "age_mois": 720
+        },
+        {
+          "ne_avant": "1952-01-01",
+          "age_mois": 724
+        },
+        {
+          "ne_avant": "1953-01-01",
+          "age_mois": 729
+        },
+        {
+          "ne_avant": "1954-01-01",
+          "age_mois": 734
+        },
+        {
+          "ne_avant": "1955-01-01",
+          "age_mois": 739
+        },
+        {
+          "ne_avant": "1961-09-01",
+          "age_mois": 744
+        },
+        {
+          "ne_avant": "1962-01-01",
+          "age_mois": 747
+        },
+        {
+          "ne_avant": "1963-01-01",
+          "age_mois": 750
+        },
+        {
+          "ne_avant": "1965-04-01",
+          "age_mois": 753
+        },
+        {
+          "ne_avant": "1966-01-01",
+          "age_mois": 756
+        },
+        {
+          "ne_avant": "1967-01-01",
+          "age_mois": 759
+        },
+        {
+          "ne_avant": "1968-01-01",
+          "age_mois": 762
+        },
+        {
+          "ne_avant": "1969-01-01",
+          "age_mois": 765
+        },
+        {
+          "ne_avant": null,
+          "age_mois": 768
+        }
+      ]
+    },
+    "assemblee_nationale": {
+      "reference": "REGLEMENT_AN_PENSIONS",
+      "source_url": "https://www2.assemblee-nationale.fr/static/CRD-janvier-2018.pdf",
+      "base_liquidation": "indemnité parlementaire (base + résidence + fonction) depuis le 1er janvier 2018",
+      "taux_cotisation_pct": 10.85,
+      "regle": "pension = base_liquidation × min(annuités, max_annuités) × valeur_annuité. Valeur et maximum : ceux en vigueur à l'âge d'ouverture du droit (art. 21 ter).",
+      "annuites": [
+        {
+          "jusqu_a": "2008-12-31",
+          "valeur_pct": 2.11,
+          "max": 40
+        },
+        {
+          "jusqu_a": "2009-12-31",
+          "valeur_pct": 2.0969,
+          "max": 40.25
+        },
+        {
+          "jusqu_a": "2010-12-31",
+          "valeur_pct": 2.084,
+          "max": 40.5
+        },
+        {
+          "jusqu_a": "2011-12-31",
+          "valeur_pct": 2.0712,
+          "max": 40.75
+        },
+        {
+          "jusqu_a": "2012-12-31",
+          "valeur_pct": 2.0585,
+          "max": 41
+        },
+        {
+          "jusqu_a": "2014-12-31",
+          "valeur_pct": 2.0461,
+          "max": 41.25
+        },
+        {
+          "jusqu_a": "2017-12-31",
+          "valeur_pct": 2.0337,
+          "max": 41.5
+        },
+        {
+          "jusqu_a": "2020-12-31",
+          "valeur_pct": 2.0216,
+          "max": 41.75
+        },
+        {
+          "jusqu_a": "2023-08-31",
+          "valeur_pct": 2.0095,
+          "max": 42
+        },
+        {
+          "jusqu_a": "2025-06-30",
+          "valeur_pct": 1.9976,
+          "max": 42.25
+        },
+        {
+          "jusqu_a": "2027-12-31",
+          "valeur_pct": 1.9859,
+          "max": 42.5
+        },
+        {
+          "jusqu_a": "2028-12-31",
+          "valeur_pct": 1.9743,
+          "max": 42.75
+        },
+        {
+          "jusqu_a": null,
+          "valeur_pct": 1.9628,
+          "max": 43
+        }
+      ],
+      "avant_2018": {
+        "note": "Avant 2018 : base de liquidation plus large et régime complémentaire facultatif (supprimés par la réforme du 8 novembre 2017). Ces droits historiques ne sont pas reconstituables depuis l'Open Data : les annuités antérieures sont valorisées avec les règles actuelles (estimation basse).",
+        "confiance": "a_verifier"
+      },
+      "cumul_assemblees": {
+        "article": "Art. 51",
+        "regle": "Pensions AN + Sénat (+ autres assemblées constitutionnelles) plafonnées au maximum de l'art. 21 (max_annuités × valeur_annuité × base), réduction au prorata.",
+        "confiance": "officielle"
+      },
+      "confiance": "officielle"
+    },
+    "senat": {
+      "reference": "REGLEMENT_SENAT_PENSIONS",
+      "source_url": "https://www.senat.fr/salle-de-presse/communiques-de-presse/presse/12-07-2023/bureau-du-senat-du-12-juillet-2023.html",
+      "regle": "Depuis le 1er septembre 2023 : règles analogues à celles des fonctionnaires, pensions réduites de 20 % et plafonnées à l'indemnité parlementaire. Modélisé comme le barème AN × 0,8 (approximation).",
+      "coefficient_vs_an": 0.8,
+      "plafond": "indemnite_parlementaire_totale",
+      "confiance": "a_verifier"
+    },
+    "parlement_europeen": {
+      "reference": "STATUT_DEPUTES_PE",
+      "source_url": "https://www.europarl.europa.eu/news/fr/faq/11/remunerations-pensions-indemnites",
+      "taux_annuite_pct_salaire": 3.5,
+      "prorata_mensuel": true,
+      "plafond_pct_salaire": 70,
+      "age_ouverture": 63,
+      "date_debut": "2009-07-14",
+      "confiance": "officielle",
+      "note": "Les mandats PE antérieurs à juillet 2009 relevaient d'autres régimes, non modélisés."
+    },
+    "ircantec": {
+      "reference": "IRCANTEC_PARAMETRES",
+      "source_url": "https://www.ircantec.retraites.fr/employeur/parametres-utilises-ircantec",
+      "annee": 2026,
+      "valeur_point_eur": 0.56053,
+      "salaire_reference_eur": 5.787,
+      "taux_cotisation_pct": {
+        "tranche_a": {
+          "agent": 2.84,
+          "employeur": 4.27
+        },
+        "tranche_b": {
+          "agent": 7.06,
+          "employeur": 12.75
+        }
+      },
+      "taux_appel_pct": 125,
+      "pass_annuel_eur": 48060,
+      "pass_source_url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html",
+      "regle": "points annuels = (assiette TA × taux TA + assiette TB × taux TB) / taux d'appel / salaire de référence ; pension annuelle = points × valeur du point.",
+      "champ": "Élus locaux indemnisés (affiliation obligatoire) et membres du Gouvernement (régime général + IRCANTEC).",
+      "confiance": "officielle",
+      "confiance_taux_appel": "a_verifier"
+    },
+    "regime_general_ministres": {
+      "statut": "NON_MODELISE",
+      "note": "La pension de base du régime général dépend de la carrière complète (25 meilleures années, trimestres) : non visible en Open Data."
+    }
+  },
+  "verifications": [
+    {
+      "objet": "Indemnité parlementaire 2024, net, plafond local, DFP, crédit collaborateurs, retraite AN",
+      "url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute",
+      "date": "2026-12-01",
+      "resultat": "corrigé (7 660,66 → 7 637,39 €)"
+    },
+    {
+      "objet": "Valeurs d'annuité et cumul des pensions AN",
+      "url": "https://www2.assemblee-nationale.fr/static/CRD-janvier-2018.pdf",
+      "date": "2026-12-01",
+      "resultat": "intégré"
+    },
+    {
+      "objet": "Traitement des membres du Gouvernement",
+      "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000026310466/",
+      "date": "2026-12-01",
+      "resultat": "remplacé par coefficients indexés"
+    },
+    {
+      "objet": "Rémunération et pension PE",
+      "url": "https://www.europarl.europa.eu/meps/fr/about/meps",
+      "date": "2026-12-01",
+      "resultat": "2025 : 11 255,26 € ; 2024 retiré (non vérifié)"
+    },
+    {
+      "objet": "Barème maires / adjoints / conseillers municipaux",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192264/",
+      "date": "2026-12-01",
+      "resultat": "nouvelle période 24/12/2025 (loi 2025-1249)"
+    },
+    {
+      "objet": "Présidents CD/CR, EPCI après 24/12/2025",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053142169",
+      "date": "2026-12-01",
+      "resultat": "taux modifiés non lisibles (blocage anti-robot Légifrance) → NULL"
+    },
+    {
+      "objet": "Âge légal",
+      "url": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000053227007",
+      "date": "2026-12-01",
+      "resultat": "table LFSS 2026 intégrée"
+    },
+    {
+      "objet": "Sénat retraite",
+      "url": "https://www.senat.fr/salle-de-presse/communiques-de-presse/presse/12-07-2023/bureau-du-senat-du-12-juillet-2023.html",
+      "date": "2026-12-01",
+      "resultat": "principe vérifié ; valeurs d'annuité non publiées → approximation a_verifier"
+    },
+    {
+      "objet": "IRCANTEC 2026 / PASS 2026",
+      "url": "https://www.ircantec.retraites.fr/employeur/parametres-utilises-ircantec",
+      "date": "2026-12-01",
+      "resultat": "intégré"
+    }
+  ]
+}
